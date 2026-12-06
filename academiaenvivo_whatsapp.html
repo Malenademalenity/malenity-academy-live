@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academia · Malenity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: la de malenity.com, cálida y en voseo, con una nota escrita a mano
+   IDEA: el horario de clases pegado en la heladera, en papel crema
+   PICTURE: la semana de lunes a jueves, 17 a 21 h, cada clase pintada por idioma
+   COLOUR and TYPE: crema, verde Malenity y rosa Malenity; Playfair, Lora, Poppins y Caveat, como el sitio
+   LAYOUT: barra del sitio con la pestaña Academia, título grande, la grilla, los grupos con su botón */
+:root{color-scheme:light dark;
+  --crema:light-dark(#FFFDFB,#16201B);--crema-2:light-dark(#F8F4F1,#1E2A24);--texto:light-dark(#2B2B2B,#F1ECE8);--gris:light-dark(#8A8580,#B3ADA7);
+  --verde:light-dark(#1B3B2F,#9FD3B8);--verde-2:light-dark(#2E5443,#7FBFA0);--verde-claro:light-dark(#E4EEE8,#22382D);
+  --rosa:light-dark(#E0628A,#F08FAD);--rosa-oscuro:light-dark(#B8456C,#F4A3BC);--rosa-claro:light-dark(#FBE3EA,#3D2530);--rosa-linea:light-dark(#F698B3,#8C4A62);
+  --linea:light-dark(#EDE6E1,#2F3B35);--btn-ink:light-dark(#FFFDFB,#16201B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crema);color:var(--texto);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--verde);margin:0;line-height:1.05;text-wrap:balance}
+.cont{max-width:1080px;margin:0 auto;padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--crema) 80%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.nav-dentro{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px}
+.sello{background:var(--rosa);color:#fff;font:500 12px Poppins,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;padding:8px 13px 8px 18px;text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.nav nav a{flex:none;font:400 13px Poppins,system-ui,sans-serif;color:var(--verde);text-decoration:none;white-space:nowrap;padding:6px 0}
+.nav nav a[aria-current=page]{color:var(--rosa-oscuro);font-weight:600;border-bottom:2px solid var(--rosa)}
+.acceso{font:500 13px Poppins,sans-serif;color:var(--verde);border:1px solid var(--verde);border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}
+@media(max-width:760px){.acceso{display:none}.nav nav{gap:14px}}
+@media(max-width:480px){.sello{display:none}}
+</style>
+<header class="nav">
+  <div class="cont nav-dentro">
+    <a class="sello" href="https://malenity.com/">Malenity</a>
+    <nav aria-label="Secciones">
+      <a href="https://malenity.com/viajes.html">Viajes</a>
+      <a href="https://malenity.com/ingles.html">Inglés</a>
+      <a href="https://malenity.com/italiano.html">Italiano</a>
+      <a href="https://malenity.com/#intercambio">Intercambio</a>
+      <a href="https://malenity.com/guias.html">Guías</a>
+      <a href="#" aria-current="page">Academia</a>
+      <a href="https://malenity.com/#sobre-mi">Sobre mí</a>
+    </nav>
+    <a class="acceso" href="https://academiaenvivo.malenity.com/cuenta/ingresar/">Ingresar</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(24px,4vw,40px);text-align:center;background:linear-gradient(180deg,var(--crema) 40%,var(--rosa-claro))}
+.etiqueta{font:500 12px Poppins,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rosa-oscuro)}
+.hero h1{font-size:clamp(46px,9vw,104px);font-weight:700;letter-spacing:-.01em;margin-top:14px}
+.hero h1 em{color:var(--rosa);font-weight:400}
+.bajada{font-style:italic;color:var(--gris);font-size:clamp(17px,2.2vw,20px);max-width:620px;margin:16px auto 0}
+.datos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px}
+.dato{font:400 14px Poppins,sans-serif;color:var(--verde);background:var(--crema);border:1px solid var(--linea);border-radius:999px;padding:7px 15px}
+.mano{font-family:Caveat,cursive;font-size:26px;color:var(--rosa-oscuro);margin-top:18px;transform:rotate(-2deg);display:inline-block}
+</style>
+<section class="hero">
+  <div class="cont">
+    <div class="etiqueta">Academia · En vivo · 2027</div>
+    <h1>Elegí tu <em>grupo.</em></h1>
+    <p class="bajada">Clases en vivo de italiano o inglés para viajar, en grupos chiquitos, para que te escuche y te corrija a vos.</p>
+    <div class="datos">
+      <span class="dato">Grupos en marzo y en agosto</span>
+      <span class="dato">4 meses</span>
+      <span class="dato">Máximo 4 personas por grupo</span>
+      <span class="dato">Lunes a jueves, de 17 a 21 h</span>
+    </div>
+    <div class="mano">¡Cupos limitados!</div>
+  </div>
+</section>
+
+<style>
+.semana{padding:clamp(28px,5vw,56px) 0}
+.tarjeta{background:var(--crema);border:1px solid var(--linea);border-radius:22px;padding:clamp(14px,2.6vw,28px);box-shadow:0 18px 40px -28px rgba(27,59,47,.45)}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cab h2{font-size:clamp(28px,4vw,40px);font-weight:400}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtros button{font:500 14px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--verde);background:transparent;color:var(--verde);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--verde);color:var(--btn-ink)}
+.grilla{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:8px}
+.grilla .d small{display:block;font-weight:400;color:var(--gris);font-size:12px}
+.grilla .d{font:600 13px Poppins,sans-serif;color:var(--verde);text-align:center;padding:4px 0}
+.grilla .h{font:400 13px Poppins,sans-serif;color:var(--gris);display:flex;align-items:center;white-space:nowrap}
+.clase{border:0;border-radius:14px;min-height:70px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s var(--suave,ease),opacity .2s}
+.clase:hover{transform:translateY(-2px)}
+.clase b{font:600 14px Poppins,sans-serif}
+.clase span{font:400 12px Poppins,sans-serif;opacity:.85}
+.clase.it{background:var(--verde-claro);color:var(--verde)}
+.clase.en{background:var(--rosa-claro);color:var(--rosa-oscuro)}
+.clase.lleno{opacity:.45}.clase.apagada{opacity:.15}
+.ref{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font:400 13px Poppins,sans-serif;color:var(--gris)}
+.ref i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.clase:focus-visible,.filtros button:focus-visible,.boton:focus-visible,a:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+@media(max-width:560px){.grilla{grid-template-columns:44px repeat(2,minmax(0,1fr));gap:6px}.clase{min-height:60px;padding:9px}.grilla .h{font-size:12px}}
+</style>
+<section class="semana">
+  <div class="cont">
+    <div class="tarjeta">
+      <div class="cab">
+        <h2>La semana</h2>
+        <div class="filtros" role="group" aria-label="Filtrar por idioma">
+          <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-f="it" aria-pressed="false">Italiano</button>
+          <button type="button" data-f="en" aria-pressed="false">Inglés</button>
+        </div>
+      </div>
+      <div class="grilla" id="grilla"></div>
+      <div class="ref"><span><i style="background:var(--verde-2)"></i>Italiano</span><span><i style="background:var(--rosa)"></i>Inglés</span><span>Cada grupo es el mismo los dos días: si elegís lunes y miércoles a las 18, venís esos dos días a esa hora</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.descuento{background:var(--verde);color:var(--btn-ink);border-radius:22px;padding:clamp(20px,3.5vw,34px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.descuento h2{color:var(--btn-ink);font-size:clamp(24px,3.4vw,34px);font-weight:400}
+.descuento h2 em{color:var(--rosa-linea)}
+.descuento p{margin:8px 0 0;opacity:.9}
+.descuento .mano{color:var(--rosa-linea);margin:0;font-size:24px}
+@media(max-width:640px){.descuento{grid-template-columns:1fr}}
+</style>
+<section>
+  <div class="cont">
+    <div class="descuento">
+      <div>
+        <h2>¿Ya sos parte de <em>Malenity?</em></h2>
+        <p>Si alguna vez compraste una guía, una mochila o el curso grabado, avisame cuando te inscribas y te paso un código de descuento para la inscripción.</p>
+      </div>
+      <div class="mano">¡te lo merecés!</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.elegi{padding:clamp(32px,5vw,60px) 0 20px}
+.elegi h2{font-size:clamp(30px,4.4vw,44px);font-weight:400}
+.elegi h2 em{color:var(--rosa)}
+.elegi .bajada{text-align:left;margin:8px 0 0}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:24px}
+.g{background:var(--crema-2);border:1px solid var(--linea);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:80px;transition:box-shadow .3s}
+.g.marca{box-shadow:0 0 0 3px var(--rosa)}
+.g .idioma{font:500 12px Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.g.it .idioma{color:var(--verde-2)}.g.en .idioma{color:var(--rosa-oscuro)}
+.g h3{font-size:26px;font-weight:400}
+.g .hora{font:400 15px Poppins,sans-serif;color:var(--gris);white-space:nowrap}
+.lugares{display:flex;gap:6px;align-items:center;font:500 14px Poppins,sans-serif}
+.lugares i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor}
+.lugares i.ocupado{background:currentColor}
+.g.it .lugares{color:var(--verde-2)}.g.en .lugares{color:var(--rosa-oscuro)}
+.acciones{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.boton{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--verde);color:var(--btn-ink);font:500 15px Poppins,sans-serif;text-decoration:none}
+.boton.sec{background:transparent;color:var(--verde);border:1px solid var(--verde)}
+.boton.off{background:var(--linea);color:var(--gris);pointer-events:none}
+.pie{border-top:1px solid var(--linea);margin-top:40px;padding:24px 0;font:400 13px Poppins,sans-serif;color:var(--gris)}
+.pie .cont{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pie a{color:var(--gris)}
+</style>
+<section class="elegi">
+  <div class="cont">
+    <h2>Elegí tu <em>horario</em></h2>
+    <p class="bajada">Tocá "Quiero este grupo" y se abre WhatsApp con el mensaje listo. Te respondo con cómo reservar tu lugar.</p>
+    <div class="grupos" id="grupos"></div>
+    <p class="bajada" style="margin-top:22px">¿Ningún horario te queda bien? Escribime igual y te aviso si se abre otro grupo.</p>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="cont">
+    <span class="sello">Malenity</span>
+    <small>© 2026 Malenity World LLC · <a href="https://malenity.com/legal.html#terminos">Términos y Condiciones</a> · <a href="https://malenity.com/legal.html#privacidad">Política de Privacidad</a> · malenityworld@gmail.com</small>
+  </div>
+</footer>
+
+<script>
+{
+/* PARA ACTUALIZAR
+   - WHATSAPP: tu número con código de país, sin + ni espacios. Ej.: 5491122223333
+   - PAGO: link de pago de Mercado Pago de la inscripción. Si queda vacío, no aparece el botón de pagar.
+   - libres: lugares que quedan en cada grupo. Con 0 aparece como completo. */
+const WHATSAPP = "https://wa.me/message/5OXFZ3EBTZ2RE1";
+const PAGO = "";
+const CUPO = 4;
+const GRUPOS = [
+  {id:"en-lm-17", idioma:"en", dias:["Lunes","Miércoles"], desde:17, libres:4},
+  {id:"it-lm-18", idioma:"it", dias:["Lunes","Miércoles"], desde:18, libres:4},
+  {id:"en-lm-19", idioma:"en", dias:["Lunes","Miércoles"], desde:19, libres:4},
+  {id:"it-lm-20", idioma:"it", dias:["Lunes","Miércoles"], desde:20, libres:4},
+  {id:"it-mj-17", idioma:"it", dias:["Martes","Jueves"], desde:17, libres:4},
+  {id:"en-mj-18", idioma:"en", dias:["Martes","Jueves"], desde:18, libres:4},
+  {id:"it-mj-19", idioma:"it", dias:["Martes","Jueves"], desde:19, libres:4},
+  {id:"en-mj-20", idioma:"en", dias:["Martes","Jueves"], desde:20, libres:4}
+];
+const PARES=[["Lunes","miércoles"],["Martes","jueves"]], HORAS=[17,18,19,20];
+const NOMBRE={it:"Italiano",en:"Inglés"};
+let filtro="todos";
+const $=id=>document.getElementById(id);
+const hs=g=>g.desde+" a "+(g.desde+1)+" h";
+const quien=g=>g.dias.join(" y ").toLowerCase()+", de "+hs(g);
+function wa(texto){return WHATSAPP}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function grilla(){
+  const g=$("grilla");g.replaceChildren(el("div"));
+  PARES.forEach(p=>{const d=el("div","d",p.join(" y "));d.append(el("small",null,"mismo grupo, 2 veces por semana"));g.append(d)});
+  HORAS.forEach(h=>{
+    g.append(el("div","h",h+" h"));
+    PARES.forEach(p=>{
+      const x=GRUPOS.find(k=>k.desde===h&&k.dias[0]===p[0]);
+      if(!x){g.append(el("div"));return}
+      const b=el("button","clase "+x.idioma+(x.libres<=0?" lleno":"")+(filtro!=="todos"&&filtro!==x.idioma?" apagada":""));
+      b.type="button";
+      b.setAttribute("aria-label",NOMBRE[x.idioma]+", "+quien(x)+(x.libres<=0?", completo":", "+x.libres+" lugares libres"));
+      b.append(el("b",null,NOMBRE[x.idioma]),el("span",null,x.libres<=0?"Completo":x.libres+" libre"+(x.libres===1?"":"s")));
+      b.addEventListener("click",()=>{if(filtro!=="todos"&&filtro!==x.idioma){filtrar("todos")}const c=$(x.id);if(!c)return;
+        c.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});c.classList.add("marca");setTimeout(()=>c.classList.remove("marca"),1600)});
+      g.append(b);
+    });
+  });
+}
+function grupos(){
+  const box=$("grupos");box.replaceChildren();
+  GRUPOS.filter(g=>filtro==="todos"||g.idioma===filtro).sort((a,b)=>a.idioma.localeCompare(b.idioma)||a.desde-b.desde).forEach(g=>{
+    const c=el("article","g "+g.idioma);c.id=g.id;
+    const l=el("div","lugares");
+    for(let i=0;i<CUPO;i++)l.append(el("i",i<CUPO-Math.max(0,g.libres)?"ocupado":""));
+    l.append(el("span",null,g.libres<=0?"Completo":"Quedan "+g.libres+" de "+CUPO));
+    const acc=el("div","acciones");
+    const a=el("a","boton"+(g.libres<=0?" off":""),g.libres<=0?"Grupo completo":"Quiero este grupo");
+    if(g.libres>0){a.href=wa("¡Hola Male! Quiero reservar mi lugar en la Academia 2027, en el grupo de "+NOMBRE[g.idioma]+" de "+quien(g)+".");a.target="_blank";a.rel="noopener"}
+    acc.append(a);
+    if(PAGO&&g.libres>0){const p=el("a","boton sec","Pagar la inscripción");p.href=PAGO;p.target="_blank";p.rel="noopener";acc.append(p)}
+    c.append(el("div","idioma",NOMBRE[g.idioma]),el("h3",null,g.dias.join(" y ")),el("div","hora",hs(g)+" · los dos días"),l,acc);
+    box.append(c);
+  });
+}
+function filtrar(f){filtro=f;document.querySelectorAll(".filtros button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.f===f)));grilla();grupos()}
+document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>filtrar(b.dataset.f)));
+grilla();grupos();
+{const n=document.querySelector(".nav nav"),a=n&&n.querySelector("[aria-current]");if(n&&a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}
+}
+</script>
+</body>
+</html>
