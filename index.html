@@ -175,7 +175,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--verde);margin:
 .boton.sec{background:transparent;color:var(--verde);border:1px solid var(--verde)}
 .boton.off{background:var(--linea);color:var(--gris);pointer-events:none}
 button.boton{width:100%;cursor:pointer;font:500 15px Poppins,sans-serif}
-.boton.historia{background:#D8458A;color:#fff;border:0}
+.boton.historia{background:var(--rosa);color:var(--btn-ink);border:0}
 #hist{border:0;border-radius:22px;padding:18px;max-width:min(94vw,440px);background:var(--crema);color:var(--texto)}
 #hist::backdrop{background:rgba(0,0,0,.55)}
 #hist img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:12px}
@@ -232,8 +232,8 @@ const GRUPOS = [
   {id:"en-lm-19", idioma:"en", dias:["Lunes","Miércoles"], desde:19, libres:4},
   {id:"it-lm-20", idioma:"it", dias:["Lunes","Miércoles"], desde:20, libres:3},
   {id:"it-mj-17", idioma:"it", dias:["Martes","Jueves"], desde:17, libres:0},
-  {id:"en-mj-18", idioma:"en", dias:["Martes","Jueves"], desde:18, libres:4},
-  {id:"it-mj-19", idioma:"it", dias:["Martes","Jueves"], desde:19, libres:3},
+  {id:"en-mj-18", idioma:"en", dias:["Martes","Jueves"], desde:18, libres:3},
+  {id:"it-mj-19", idioma:"it", dias:["Martes","Jueves"], desde:19, libres:2},
   {id:"en-mj-20", idioma:"en", dias:["Martes","Jueves"], desde:20, libres:4}
 ];
 
@@ -398,17 +398,28 @@ async function historia(g){
   const W=1080,H=1920,c=document.createElement("canvas");
   c.width=W;c.height=H;
   const x=c.getContext("2d");
-  const BG="#EEE8E4",MAG="#D8458A",SAL="#CCD6A6",TEAL="#174E47",CRE="#F6EEDF";
+  const BG="#F8F4F1",MAG="#E0628A",SAL="#1B3B2F",TEAL="#1B3B2F",CRE="#FFFDFB",ENLACE="#B8456C";
 
   x.fillStyle=BG;x.fillRect(0,0,W,H);
 
   /* logo */
   const lw=250,lh=lw*LOGO.naturalHeight/(LOGO.naturalWidth||1);
-  if(LOGO.naturalWidth)x.drawImage(LOGO,(W-lw)/2,120,lw,lh);
+  if(LOGO.naturalWidth)x.drawImage(LOGO,(W-lw)/2,96,lw,lh);
+  /* cartel rosa: clases en vivo + comienzo */
+  const tit="Clases en vivo de "+NOMBRE[g.idioma].toLowerCase();
+  x.font="600 66px Poppins, sans-serif";
+  const bw=Math.min(W-80,x.measureText(tit).width+110);
+  x.save();x.translate(W/2,300);x.rotate(-0.025);
+  x.fillStyle=MAG;rr(x,-bw/2,-82,bw,164,34);
+  x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle="#FFFFFF";
+  x.fillText(tit,0,4);
+  x.font="500 36px Poppins, sans-serif";x.fillText("Comienzo marzo 2027",0,58);
+  x.restore();
+  x.textAlign="left";
 
   /* cinta ondulada con texto */
   const P=[];
-  for(let i=0;i<=400;i++){const t=i/400;P.push([-160+t*(W+320),440+115*Math.sin(t*Math.PI*2.1+.5)])}
+  for(let i=0;i<=400;i++){const t=i/400;P.push([-160+t*(W+320),530+75*Math.sin(t*Math.PI*2.1+.5)])}
   x.strokeStyle=MAG;x.lineWidth=96;x.lineCap="round";x.lineJoin="round";
   x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
   const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
@@ -423,24 +434,21 @@ async function historia(g){
 
   /* etiqueta */
   x.textBaseline="alphabetic";x.fillStyle=TEAL;x.font="600 32px Poppins, sans-serif";
-  if("letterSpacing" in x)x.letterSpacing="6px";
-  x.fillText("ACADEMIA EN VIVO · 2027",90,640);
-  if("letterSpacing" in x)x.letterSpacing="0px";
 
   /* tarjeta 01: idioma y horario */
-  x.fillStyle=SAL;rr(x,90,672,500,108,22);rr(x,90,750,780,360,28);
-  x.fillStyle=MAG;rr(x,90,672,112,108,22);
-  x.fillStyle=CRE;x.font="600 42px Poppins, sans-serif";x.fillText("01.",112,742);
-  x.fillStyle=MAG;x.font="600 52px Poppins, sans-serif";x.fillText(NOMBRE[g.idioma],226,745);
-  x.fillStyle=TEAL;x.font="600 80px Poppins, sans-serif";
+  x.font="600 52px Poppins, sans-serif";
+  const tw1=x.measureText(NOMBRE[g.idioma]).width+80;
+  x.fillStyle=SAL;rr(x,90,672,tw1,108,22);rr(x,90,750,780,360,28);
+  x.fillStyle=MAG;x.fillText(NOMBRE[g.idioma],130,745);
+  x.fillStyle=CRE;x.font="600 80px Poppins, sans-serif";
   x.fillText(g.dias[0]+" y",140,865);x.fillText(g.dias[1].toLowerCase(),140,955);
   x.font="500 40px Poppins, sans-serif";x.fillText("• de "+hs(g)+", los dos días",140,1035);
 
   /* tarjeta 02: cupos */
-  x.fillStyle=MAG;rr(x,300,1088,480,108,22);rr(x,300,1166,690,390,28);
-  x.fillStyle=SAL;rr(x,300,1088,112,108,22);
-  x.fillStyle=MAG;x.font="600 42px Poppins, sans-serif";x.fillText("02.",322,1158);
-  x.fillStyle=CRE;x.font="600 52px Poppins, sans-serif";x.fillText("Cupos",436,1161);
+  x.font="600 52px Poppins, sans-serif";
+  const tw2=x.measureText("Cupos").width+80;
+  x.fillStyle=MAG;rr(x,300,1088,tw2,108,22);rr(x,300,1166,690,390,28);
+  x.fillStyle=CRE;x.fillText("Cupos",340,1161);
   const n=g.libres;
   const [t1,t2]=n<=0?["Grupo","completo"]:n===1?["Último","lugar"]:n<=3?["Últimos "+n,"lugares"]:[n+" lugares","libres"];
   x.font="600 96px Poppins, sans-serif";x.fillText(t1,350,1285);x.fillText(t2,350,1385);
@@ -453,7 +461,7 @@ async function historia(g){
 
   /* cierre */
   x.fillStyle=TEAL;x.font="500 38px Poppins, sans-serif";x.fillText("Reservá tu lugar en",90,1640);
-  x.fillStyle=MAG;x.font="600 42px Poppins, sans-serif";x.fillText("academiaenvivo.malenity.com",90,1698);
+  x.fillStyle=ENLACE;x.font="600 42px Poppins, sans-serif";x.fillText("academiaenvivo.malenity.com",90,1698);
   /* estrella con flecha */
   const sx=950,sy=1655;x.fillStyle=SAL;x.beginPath();
   for(let i=0;i<32;i++){const r=i%2?66:84,a=i*Math.PI/16;x.lineTo(sx+r*Math.cos(a),sy+r*Math.sin(a))}
